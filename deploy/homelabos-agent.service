@@ -1,0 +1,22 @@
+[Unit]
+Description=HomelabOS monitoring agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=homelabos-agent
+Group=homelabos-agent
+StateDirectory=homelabos-agent
+StateDirectoryMode=0700
+ExecStart=/usr/local/bin/homelabos-agent run
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

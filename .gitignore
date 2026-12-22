@@ -1,0 +1,8 @@
+/dist/
+/agent.json
+/identity.json
+/*.pem
+/*.key
+/*.token
+/HomelabOS-Agent*
+/homelabos-agent*

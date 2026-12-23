@@ -1,6 +1,8 @@
 # HomelabOS Agent
 
-One outbound collector in a management LXC or VM is enough for the entire PVE cluster. It makes a read-only HTTPS request to one PVE API endpoint every 15 seconds and pushes filtered telemetry to HomelabOS core 1.4 or newer. It does not listen for commands. No agent installation inside guests or on hypervisors is required.
+This collector is optional. For [direct PVE monitoring](https://github.com/Matff4/HomelabOS/blob/master/docs/PVE.md), install Proxmox VE 2 and enter a read-only token on the Pi. Its widgets no longer consume collector reports.
+
+For outbound collection on core 1.5+, first install **Agents** from the Pi marketplace. It adds pairing, revocation, report storage in memory and the TLS listener. Core 1.4 had these built in. The collector can run in one management LXC or VM. It listens for no commands. The PVE collector below remains available for legacy deployments.
 
 ## Prepare a Debian LXC
 
@@ -66,7 +68,7 @@ systemctl restart homelabos-agent
 journalctl -u homelabos-agent -n 20
 ```
 
-Install **Proxmox VE** on the Pi and add widgets or its fullscreen app. Data reflects token visibility. Reports expire after 60 seconds. If the configured PVE endpoint goes down, the agent reports a connection error. Use another endpoint from the same cluster if needed. Other platforms are planned.
+Only the legacy 1.x Proxmox VE widgets on core 1.4 use these reports. Data reflects token visibility. Reports expire after 60 seconds. If the configured PVE endpoint goes down, the agent reports a connection error. Use another endpoint from the same cluster if needed. Other platforms are planned.
 
 ## Build and test
 
